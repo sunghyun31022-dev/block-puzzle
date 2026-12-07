@@ -1,0 +1,109 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  background: radial-gradient(circle at top, #1d2440, #0b0e1a 70%);
+  color: #e8ecff;
+  font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  user-select: none;
+}
+
+.game { display: flex; gap: 16px; align-items: flex-start; }
+
+.side { display: flex; flex-direction: column; gap: 16px; width: 140px; }
+
+.panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.panel h2 {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #8f9bd6;
+  margin-bottom: 8px;
+}
+
+.panel canvas { display: block; margin: 0 auto; }
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+.stats div:last-child { margin-bottom: 0; }
+.stats span { font-size: 12px; color: #8f9bd6; }
+.stats strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+
+.keys ul { list-style: none; font-size: 12px; line-height: 2; }
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 4px;
+  margin-right: 2px;
+  border-radius: 4px;
+  background: #2a3157;
+  border: 1px solid #3d4680;
+  font-size: 11px;
+  text-align: center;
+  line-height: 18px;
+}
+
+.board-wrap { position: relative; }
+
+#board {
+  display: block;
+  background: #0a0d1c;
+  border: 2px solid #3d4680;
+  border-radius: 6px;
+  box-shadow: 0 0 40px rgba(90, 110, 255, 0.25);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(8, 10, 22, 0.85);
+  border-radius: 6px;
+  text-align: center;
+  padding: 20px;
+}
+.overlay.hidden { display: none; }
+.overlay h1 { font-size: 26px; }
+.overlay p { color: #b6bfeb; white-space: pre-line; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  background: linear-gradient(135deg, #5b6cff, #9b5bff);
+  color: #fff;
+  font-weight: 600;
+}
+button:hover { filter: brightness(1.15); }
+
+.touch { display: none; gap: 8px; }
+.touch button { padding: 14px 18px; font-size: 18px; }
+
+@media (max-width: 640px) {
+  .game { flex-direction: column; align-items: center; }
+  .side { flex-direction: row; width: auto; }
+  .side.right .keys { display: none; }
+  .side .panel canvas#next { height: 140px; }
+  #board { width: 240px; height: 480px; }
+  .touch { display: flex; flex-wrap: wrap; justify-content: center; }
+}
